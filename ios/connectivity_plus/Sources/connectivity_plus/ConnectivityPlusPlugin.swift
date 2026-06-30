@@ -89,6 +89,8 @@ private func connectivityUpdateHandler(connectivityTypes: [ConnectivityType]) {
       eventSink(self.statusFrom(connectivityTypes: connectivityTypes))
      }
    }
+  }
+
 
   public func onCancel(withArguments _: Any?) -> FlutterError? {
     connectivityProvider.stop()
