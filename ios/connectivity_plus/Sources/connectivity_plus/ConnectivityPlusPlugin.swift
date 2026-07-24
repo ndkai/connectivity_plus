@@ -81,8 +81,6 @@ public class ConnectivityPlusPlugin: NSObject, FlutterPlugin, FlutterStreamHandl
   }
 
 private func connectivityUpdateHandler(connectivityTypes: [ConnectivityType]) {
-   DispatchQueue.main.async {
-      self.eventSink?(self.statusFrom(connectivityTypes: connectivityTypes))
    DispatchQueue.main.async { [weak self] in
       guard let self = self, let eventSink = self.eventSink else { return }
       guard UIApplication.shared.applicationState != .background else { return }
